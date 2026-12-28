@@ -1,18 +1,8 @@
-import { useState } from 'react'
-import './App.css'
+import './styles/design.css'
 import AppRouter from './AppRouter'
-import FooterComponent from './components/_main/footerComponent/footerView'
 
 function App() {
-  
-  return (
-    <>
-      <div id={"app"}>
-        <AppRouter id={'body'}/>
-        <FooterComponent id={'footer'}/>
-      </div>
-    </>
-  )
+  return <AppRouter />
 }
 
 export default App

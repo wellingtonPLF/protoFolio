@@ -1,106 +1,49 @@
-import React, { useEffect, useState } from 'react';
-import styles from './aboutStyle.module.css';
-import {Link} from "react-router-dom";
-import {faAngleLeft, faAnglesLeft} from "@fortawesome/free-solid-svg-icons";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import FavoriteListComponent from '../../components/features/favoriteListComponent/favoriteListScript';
-import AboutSplideComponent from '../../components/_main/aboutSplideComponent/aboutSplideView';
+import React from 'react';
 
-const AboutViewComponent = () => {
+const RESUME_URL = 'https://drive.google.com/file/d/1nyRhUYTHKsw6IyxWUqKotTsbomLNaPPj/view?usp=drive_link';
 
-    const [windowScreen, setWindowScreen] = useState(false)
-    const [loadedImages, setLoadedImages] = useState(false);
-    const [loadedVideo, setLoadedVideo] = useState(false);
+const Icon = ({ d }) => (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d={d} />
+    </svg>
+);
 
-    const handleLoadImages = () => {
-        setLoadedImages(!loadedImages);
-    }
+const DAY = [
+    { title: 'Morning', text: 'Up before the city, coffee in hand, ready to make the day count.', icon: 'M3 18h18M7 18a5 5 0 0 1 10 0M12 4v4M4.5 9.5l2 2M19.5 9.5l-2 2' },
+    { title: 'Daytime', text: 'Heads down in code, turning ideas into interfaces people enjoy using.', icon: 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16' },
+    { title: 'Evening', text: 'Gym time: where I shake off the screen and recharge.', icon: 'M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12' },
+    { title: 'Any spare moment', text: 'Picking up a new language, playing some music or catching up on what is new in tech.', icon: 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M20 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0' },
+];
 
-    const handleLoadVideo = () => {
-        setLoadedVideo(!loadedVideo);
-    }
-
-    useEffect(()=> {
-        setWindowScreen(window.innerWidth <= 1450)
-        
-        window.addEventListener('resize', () => {
-            if (window.innerWidth <= 1450) {
-                setWindowScreen(true)
-            }
-            else {
-                setWindowScreen(false)
-            }
-        })
-    }, [])
-
-    return (
-        <div id={styles.aboutPage}>
-            <div>
-                <div id={styles.aboutCentral}>
-                    <div>
-                        <div id={styles.getBack}>
-                            <Link to="/">
-                                <div className='iconBack'>
-                                    <FontAwesomeIcon icon={faAnglesLeft} />
-                                    <FontAwesomeIcon icon={faAngleLeft} />
-                                </div>
-                            </Link>
-                        </div>
-                        <h1>About</h1>
-                    </div>
-                </div>
-                <div></div>
+const AboutViewComponent = () => (
+    <div className="about">
+        <div className="row about__intro">
+            <div className="about__text">
+                <h1 className="title">About</h1>
+                <p>
+                    I&apos;m a front-end developer trained at the Federal Institute of Paraíba (IFPB). I pick projects
+                    that fascinate me, and I learn best alongside other people.
+                </p>
+                <a href={RESUME_URL} target="_blank" rel="noreferrer" className="btn btn--primary">Download my résumé</a>
             </div>
-            <span>
-                { windowScreen ? (
-                    <div id={styles.lockSkill}>
-                        <AboutSplideComponent />
-                    </div>
-                ) : (
-                    <>
-                        <div id={styles.mainContainer}>
-                            <div>
-                                <div id={styles.leftContainer}>
-                                    <div>
-                                        <h3>Wellington Pessoa de Lima Filho</h3>
-                                        <div>
-                                        I am currently a graduate from the Federal Institute of Paraíba (IFPB). 
-                                        I still have much to learn, but I know I am on the right path. 
-                                        I am confident that I will meet amazing people and learn a great deal from them, 
-                                        just as they will from me. My field involves software development, 
-                                        and even though I may not have extensive experience, 
-                                        I believe I am capable of pursuing what is relevant and fascinating to me.
-                                        </div>
-                                        <a href='https://drive.google.com/file/d/1nyRhUYTHKsw6IyxWUqKotTsbomLNaPPj/view?usp=drive_link' target='_blank'>resume</a>
-                                    </div>
-                                    <FavoriteListComponent />
-                                </div>
-                                <div id={styles.rightContainer}>
-                                    <div id={styles.video} className={(loadedVideo)? styles.apresentationLoaded : styles.apresentation}>
-                                        <iframe src="https://www.youtube.com/embed/0lbzmZeS-BY" onLoad={handleLoadVideo} controls></iframe>
-                                    </div>
-                                    <div>
-                                        <div>
-                                            <h4>Fatos Aleatórios</h4>
-                                            <div>
-                                            In addition to being a programmer, &nbsp;&nbsp;&nbsp;
-                                            I also have a great passion for drawing, music, and theater. 
-                                            One of my hobbies is exercising every early morning, 
-                                            while I use the evenings to study new languages in which I am interested.
-                                            </div>
-                                        </div>
-                                        <div id={styles.desktop}>
-                                            <img src="/desktop.jpg" onLoad={handleLoadImages} className={(loadedImages)? styles.fade_in_out : undefined} alt='None' />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>  
-                    </>
-                )}
-            </span>
+            <img
+                className="about__img"
+                src="/desktop.jpg"
+                alt="Wellington's laptop with programming language stickers, next to a manga volume"
+            />
         </div>
-    );
-};
+
+        <ol className="day" aria-label="A day in my life">
+            {DAY.map(({ title, text, icon }) => (
+                <li key={title}>
+                    <span className="day__line" aria-hidden="true" />
+                    <span className="day__icon" aria-hidden="true"><Icon d={icon} /></span>
+                    <h2>{title}</h2>
+                    <p>{text}</p>
+                </li>
+            ))}
+        </ol>
+    </div>
+);
 
 export default AboutViewComponent;

@@ -20,28 +20,53 @@ class GitHubService {
         }
     }
 
-    async listMains(){
-        const projects = [
-            'MyIndividualManagement',
-            'MyJList',
-            'RockStarBand'
-        ]
+    // Featured projects, in display order. `stack` and `description`
+    // override what the repository JSON says.
+    static FEATURED = [
+        {
+            name: 'IndiMap',
+            stack: 'JavaScript, Leaflet',
+            description: 'Interactive map with highlighted areas and a date filter.',
+            inline: {
+                id: 1,
+                html_url: 'https://indimap.org/',
+                img: '/indimap.png',
+                alt: 'IndiMap screen: map of northern South America with areas highlighted in green',
+            },
+        },
+        {
+            name: 'MyJList',
+            description: 'Game catalog with new releases, trailers and recommendations.',
+            alt: 'MyJList screen: game catalog with category icons and a row of game covers',
+        },
+        {
+            name: 'MyIndividualManagement',
+            description: 'Personal management workspace with custom boards.',
+            alt: 'MyIndividualManagement screen: workspace with a sidebar and a board of slots',
+        },
+        {
+            name: 'RockStarBand',
+            description: 'Website for a rock band, with music, members and events.',
+            alt: 'RockStarBand screen: dark band website with a drum kit and a show announcement',
+        },
+    ]
 
-        const indimap = {
-            id: 1, 
-            name: 'IndiMap', 
-            language: 'JavaScript', 
-            html_url: 'https://indimap.org/',
-            img: '/indimap.png'
-        }
-        const result = await Promise.all(
-            projects.map(async (project) => {
-                const { data } = await this.localUserApi.get(`${project}.json`);
-                return data
+    async listMains(){
+        return Promise.all(
+            GitHubService.FEATURED.map(async ({ name, stack, description, alt, inline }) => {
+                const repo = inline ?? (await this.localUserApi.get(`${name}.json`)).data;
+                return {
+                    id: repo.id,
+                    name,
+                    stack: stack ?? repo.language,
+                    description,
+                    img: repo.img,
+                    alt: alt ?? inline?.alt ?? '',
+                    liveUrl: repo.html_url,
+                    sourceUrl: repo.svn_url,
+                };
             })
         );
-        result.splice(2, 0, indimap);
-        return result
     }
 }
 
