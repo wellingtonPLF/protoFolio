@@ -6,17 +6,19 @@ import ProjectsSlide from '../projectsPage/projectsView';
 import AboutSlide from '../aboutPage/aboutView';
 import ExpertiseSlide from '../expertisePage/expertiseView';
 import ContactSlide from '../contactPage/contactView';
+import { LANGUAGES, useLanguage } from '../../../language';
 
 // 'horizontal' slides sideways, 'vertical' slides up and down.
 const DIRECTION = 'horizontal';
 
 // Each slide has its own URL, so links and the browser's back button work.
+// `key` points to the slide name in slideShow/lang.
 const SLIDES = [
-    { name: 'Home', path: '/', Component: HomeSlide, className: 'slide--home' },
-    { name: 'Projects', path: '/projects', Component: ProjectsSlide },
-    { name: 'About', path: '/about', Component: AboutSlide },
-    { name: 'Expertise', path: '/expertises', Component: ExpertiseSlide },
-    { name: 'Contact', path: '/contact', Component: ContactSlide },
+    { key: 'home', path: '/', Component: HomeSlide, className: 'slide--home' },
+    { key: 'projects', path: '/projects', Component: ProjectsSlide },
+    { key: 'about', path: '/about', Component: AboutSlide },
+    { key: 'expertise', path: '/expertises', Component: ExpertiseSlide },
+    { key: 'contact', path: '/contact', Component: ContactSlide },
 ];
 
 const indexOfPath = (pathname) => {
@@ -28,6 +30,8 @@ const indexOfPath = (pathname) => {
 const SlideShowView = () => {
     const { pathname } = useLocation();
     const navigate = useNavigate();
+    const { t, lang, setLang } = useLanguage();
+    const names = t.nav.slides;
     const current = indexOfPath(pathname);
     const appRef = useRef(null);
     const slideRefs = useRef([]);
@@ -95,11 +99,11 @@ const SlideShowView = () => {
 
             <header className="bar bar--top">
                 <div className="bar__inner">
-                    <button type="button" className="logo-btn" onClick={() => go(0)} aria-label="Wellington Pessoa, go to Home">
+                    <button type="button" className="logo-btn" onClick={() => go(0)} aria-label={t.nav.goHome}>
                         <img src="/logos/phone.png" alt="" 
                         style={{ width: '2.625rem', height: '1.4375rem' }} />
                     </button>
-                    <nav className="nav" aria-label="Main">
+                    <nav className="nav" aria-label={t.nav.mainNav}>
                         {SLIDES.map((s, i) => (
                             <button
                                 key={s.path}
@@ -108,20 +112,35 @@ const SlideShowView = () => {
                                 aria-current={i === current ? 'page' : undefined}
                                 onClick={() => go(i)}
                             >
-                                {s.name}
+                                {names[s.key]}
                             </button>
                         ))}
                     </nav>
+                    <div className="lang-switch" role="group" aria-label={t.shared.language}>
+                        {LANGUAGES.map((l) => (
+                            <button
+                                key={l.code}
+                                type="button"
+                                className="lang-switch__btn"
+                                lang={l.html}
+                                title={l.name}
+                                aria-pressed={lang === l.code}
+                                onClick={() => setLang(l.code)}
+                            >
+                                {l.label}
+                            </button>
+                        ))}
+                    </div>
                 </div>
             </header>
 
             <main className="stage">
-                {SLIDES.map(({ name, path, Component, className }, i) => (
+                {SLIDES.map(({ key, path, Component, className }, i) => (
                     <section
                         key={path}
                         ref={(el) => { slideRefs.current[i] = el; }}
                         className={`slide${className ? ` ${className}` : ''}${i === current ? ' is-current' : ''}`}
-                        aria-label={name}
+                        aria-label={names[key]}
                         aria-hidden={i !== current}
                         style={{ transform: `translate${axis}(${(i - current) * 100}%)` }}
                     >
@@ -135,10 +154,10 @@ const SlideShowView = () => {
             <footer className="bar bar--bottom">
                 <div className="bar__inner">
                     <button type="button" className="pager-btn" hidden={!prevSlide} onClick={() => go(current - 1)}>
-                        ← {prevSlide?.name}
+                        ← {prevSlide && names[prevSlide.key]}
                     </button>
                     <button type="button" className="pager-btn" hidden={!nextSlide} onClick={() => go(current + 1)}>
-                        {nextSlide?.name} →
+                        {nextSlide && names[nextSlide.key]} →
                     </button>
                 </div>
             </footer>

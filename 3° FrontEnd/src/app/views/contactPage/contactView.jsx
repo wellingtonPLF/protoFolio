@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGithub, faLinkedin, faUnity, faDiscord } from '@fortawesome/free-brands-svg-icons';
 import developer from '../../../assets/images/developer.webp';
+import { useLanguage } from '../../../language';
 
 // Set VITE_CONTACT_EMAIL in .env to show the address and send the form by email.
 const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL;
@@ -16,7 +17,10 @@ const SOCIAL_LINKS = [
 const EMPTY = { name: '', email: '', message: '' };
 
 const ContactViewComponent = () => {
+    const { t } = useLanguage();
+    const tx = t.contact;
     const [form, setForm] = useState(EMPTY);
+    // A key of tx.status, so the message follows the language switch.
     const [status, setStatus] = useState('');
 
     const update = (field) => (e) => setForm({ ...form, [field]: e.target.value });
@@ -24,27 +28,27 @@ const ContactViewComponent = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         if (!CONTACT_EMAIL) {
-            setStatus('Sending messages is not available yet. Please reach me through the links on this page.');
+            setStatus('unavailable');
             return;
         }
-        const subject = encodeURIComponent(`Portfolio contact from ${form.name}`);
+        const subject = encodeURIComponent(tx.mailSubject(form.name));
         const body = encodeURIComponent(`${form.message}\n\n${form.name} <${form.email}>`);
         window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-        setStatus('Your email app should open with the message ready to send.');
+        setStatus('opened');
         setForm(EMPTY);
     };
 
     return (
         <div className="row contact">
             <div className="contact__text">
-                <h1 className="title">Contact</h1>
+                <h1 className="title">{tx.title}</h1>
                 <p>
-                    Have a project or a job in mind? Tell me about it
-                    {CONTACT_EMAIL ? <>, or write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</> : '.'}
+                    {tx.lead}
+                    {CONTACT_EMAIL ? <>{tx.orWriteTo} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</> : '.'}
                 </p>
                 <div className="contact__extras">
                     <div className="contact__visual">
-                        <nav className="social" aria-label="Social links">
+                        <nav className="social" aria-label={tx.socialLabel}>
                             {SOCIAL_LINKS.map(({ label, href, icon }) => (
                                 <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}>
                                     <FontAwesomeIcon icon={icon} aria-hidden="true" />
@@ -54,33 +58,33 @@ const ContactViewComponent = () => {
                         <div className="contact__art">
                             <img
                                 src={developer}
-                                alt="Illustration of a developer in a hooded sweatshirt and glasses, sitting on the floor and coding on a laptop, with a cup of coffee"
+                                alt={tx.artAlt}
                             />
                         </div>
                     </div>
-                    <figure className="speech" lang="pt-BR">
+                    <figure className="speech" lang={tx.quote.lang}>
                         <span className="speech__tail" aria-hidden="true" />
-                        <blockquote>Você nunca vai entender como o mundo funciona, se não aprender as regras do jogo.</blockquote>
-                        <figcaption style={{ fontSize: '0.8125rem' }}>wellington pessoa<br />março de 2020</figcaption>
+                        <blockquote>{tx.quote.text}</blockquote>
+                        <figcaption style={{ fontSize: '0.8125rem' }}>{t.shared.name.toLowerCase()}<br />{tx.quote.date}</figcaption>
                     </figure>
                 </div>
             </div>
 
             <form className="form" onSubmit={handleSubmit}>
                 <div className="form__field">
-                    <label htmlFor="name">Full name</label>
+                    <label htmlFor="name">{tx.form.name}</label>
                     <input id="name" type="text" autoComplete="name" required value={form.name} onChange={update('name')} />
                 </div>
                 <div className="form__field">
-                    <label htmlFor="email">Email address</label>
+                    <label htmlFor="email">{tx.form.email}</label>
                     <input id="email" type="email" autoComplete="email" required value={form.email} onChange={update('email')} />
                 </div>
                 <div className="form__field">
-                    <label htmlFor="message">Message</label>
+                    <label htmlFor="message">{tx.form.message}</label>
                     <textarea id="message" rows="4" required value={form.message} onChange={update('message')} />
                 </div>
-                <button type="submit" className="btn btn--primary">Send message</button>
-                <p className="form__status" role="status">{status}</p>
+                <button type="submit" className="btn btn--primary">{tx.form.send}</button>
+                <p className="form__status" role="status">{status && tx.status[status]}</p>
             </form>
         </div>
     );

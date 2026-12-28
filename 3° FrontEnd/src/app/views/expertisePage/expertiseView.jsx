@@ -1,19 +1,11 @@
 import React from 'react';
+import { useLanguage } from '../../../language';
 
 // Every skill icon in assets/images/skills, keyed by file name (ts, js, ...).
 const ICONS = Object.fromEntries(
     Object.entries(import.meta.glob('../../../assets/images/skills/*.png', { eager: true, import: 'default' }))
         .map(([path, url]) => [path.split('/').pop().replace('.png', ''), url])
 );
-
-const SERVICES = [
-    { title: 'Web development', text: 'Custom apps built around what the client and users need.' },
-    { title: 'Responsive design', text: 'Interfaces that work from phone to widescreen.' },
-    { title: 'API integration', text: 'Connecting to REST APIs, or building a new one.' },
-    { title: 'Data analysis', text: 'Charts and statistics that make data easy to understand.' },
-    { title: 'SEO', text: 'Site audits, technical fixes and optimized meta tags.' },
-    { title: 'Maintenance', text: 'Updates that keep an app useful over time.' },
-];
 
 // Sizes are in px at the reference screen and rendered as rem, so they scale with it.
 const rem = (px) => `${px / 16}rem`;
@@ -61,12 +53,16 @@ const DatabaseIcon = ({ size }) => (
     </svg>
 );
 
-const ExpertiseViewComponent = () => (
+const ExpertiseViewComponent = () => {
+    const { t } = useLanguage();
+    const tx = t.expertise;
+
+    return (
     <div className="row expertise">
         <div className="expertise__text">
-            <h1 className="title">Expertise</h1>
+            <h1 className="title">{tx.title}</h1>
             <div className="services">
-                {SERVICES.map(({ title, text }) => (
+                {tx.services.map(({ title, text }) => (
                     <div key={title}>
                         <h2>{title}</h2>
                         <p>{text}</p>
@@ -76,7 +72,7 @@ const ExpertiseViewComponent = () => (
         </div>
 
         <div className="cloud-wrap">
-            <ul className="cloud" aria-label="Languages, frameworks and tools">
+            <ul className="cloud" aria-label={tx.cloudLabel}>
                 {SKILLS.map(({ name, icon, size, left, top, delay }) => {
                     const [diameter, iconSize, fontSize] = SIZES[size];
                     return (
@@ -106,6 +102,7 @@ const ExpertiseViewComponent = () => (
             ))}
         </div>
     </div>
-);
+    );
+};
 
 export default ExpertiseViewComponent;

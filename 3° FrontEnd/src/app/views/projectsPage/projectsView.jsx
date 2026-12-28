@@ -1,39 +1,46 @@
 import React from 'react';
 import { useQuery } from 'react-query';
 import gitHubService from '../../shared/service/GitHubService';
+import { useLanguage } from '../../../language';
 
-const ProjectCard = ({ project }) => (
+const ProjectCard = ({ project, tx }) => {
+    const info = tx.items[project.key] ?? {};
+
+    return (
     <article className="card">
-        <img className="card__img" src={project.img} alt={project.alt} loading="lazy" />
+        <img className="card__img" src={project.img} alt={info.alt ?? ''} loading="lazy" />
         <div className="card__body">
             <h2>{project.name}</h2>
             <span className="card__stack">{project.stack}</span>
-            <p>{project.description}</p>
+            <p>{info.description}</p>
             <div className="card__links">
                 {project.liveUrl && (
-                    <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`${project.name} live demo`}>
-                        {project.option? "WebSite": "Live demo"}
+                    <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={tx.liveDemoLabel(project.name)}>
+                        {project.option ? tx.website : tx.liveDemo}
                     </a>
                 )}
                 {project.sourceUrl && (
-                    <a href={project.sourceUrl} target="_blank" rel="noreferrer" aria-label={`${project.name} source code`}>Source code</a>
+                    <a href={project.sourceUrl} target="_blank" rel="noreferrer" aria-label={tx.sourceCodeLabel(project.name)}>{tx.sourceCode}</a>
                 )}
             </div>
         </div>
     </article>
-);
+    );
+};
 
 const ProjectsView = () => {
+    const { t } = useLanguage();
+    const tx = t.projects;
     const { data: projects, isLoading, isError } = useQuery('projects', () => gitHubService.listMains());
 
     return (
         <div className="projects">
-            <h1 className="title">Latest work</h1>
-            {isLoading && <p className="projects__status">Loading projects…</p>}
-            {isError && <p className="projects__status">Projects could not be loaded right now.</p>}
+            <h1 className="title">{tx.title}</h1>
+            {isLoading && <p className="projects__status">{tx.loading}</p>}
+            {isError && <p className="projects__status">{tx.error}</p>}
             {projects && (
                 <div className="projects__grid">
-                    {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
+                    {projects.map((project) => <ProjectCard key={project.id} project={project} tx={tx} />)}
                 </div>
             )}
         </div>
