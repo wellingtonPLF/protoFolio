@@ -11,7 +11,9 @@ const ProjectCard = ({ project }) => (
             <p>{project.description}</p>
             <div className="card__links">
                 {project.liveUrl && (
-                    <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`${project.name} live demo`}>Live demo</a>
+                    <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`${project.name} live demo`}>
+                        {project.option? "WebSite": "Live demo"}
+                    </a>
                 )}
                 {project.sourceUrl && (
                     <a href={project.sourceUrl} target="_blank" rel="noreferrer" aria-label={`${project.name} source code`}>Source code</a>

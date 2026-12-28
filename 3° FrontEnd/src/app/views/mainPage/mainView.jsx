@@ -6,7 +6,7 @@ const MainScreenView = ({ go }) => (
     <div className="row home">
         <div className="home__text">
             <h1>Wellington Pessoa</h1>
-            <p>Front-end developer building web apps with TypeScript, JavaScript and Python.</p>
+            <p>Full-stack developer building web, Android and iOS apps, from the back end to polished UI, with a touch of AI.</p>
             <div className="home__actions">
                 <button type="button" className="btn btn--primary" onClick={() => go(1)}>See my projects</button>
                 <button type="button" className="btn" onClick={() => go(4)}>Get in touch</button>
