@@ -97,7 +97,7 @@ const SlideShowView = () => {
                 <div className="bar__inner">
                     <button type="button" className="logo-btn" onClick={() => go(0)} aria-label="Wellington Pessoa, go to Home">
                         <img src="/logos/phone.png" alt="" 
-                        style={{width: "42px", height: "23px"}} />
+                        style={{ width: '2.625rem', height: '1.4375rem' }} />
                     </button>
                     <nav className="nav" aria-label="Main">
                         {SLIDES.map((s, i) => (

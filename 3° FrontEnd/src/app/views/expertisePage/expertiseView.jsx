@@ -15,6 +15,9 @@ const SERVICES = [
     { title: 'Maintenance', text: 'Updates that keep an app useful over time.' },
 ];
 
+// Sizes are in px at the reference screen and rendered as rem, so they scale with it.
+const rem = (px) => `${px / 16}rem`;
+
 // Bubble size -> [diameter, icon size, font size]
 const SIZES = { xl: [128, 61, 16], l: [100, 43, 14], m: [88, 38, 14], s: [82, 35, 14] };
 
@@ -52,7 +55,7 @@ const DOTS = [
 ];
 
 const DatabaseIcon = ({ size }) => (
-    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#0b7a50" strokeWidth="1.8">
+    <svg aria-hidden="true" style={{ width: rem(size), height: rem(size) }} viewBox="0 0 24 24" fill="none" stroke="#0b7a50" strokeWidth="1.8">
         <ellipse cx="12" cy="5.5" rx="7.5" ry="3" />
         <path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3" />
     </svg>
@@ -81,12 +84,12 @@ const ExpertiseViewComponent = () => (
                             key={name}
                             className="bub"
                             style={{
-                                left: `${left}%`, top: `${top}%`, width: diameter, height: diameter,
-                                fontSize, animationDelay: `-${delay}s`,
+                                left: `${left}%`, top: `${top}%`, width: rem(diameter), height: rem(diameter),
+                                fontSize: rem(fontSize), animationDelay: `-${delay}s`,
                             }}
                         >
                             {icon
-                                ? <img src={ICONS[icon]} alt="" width={iconSize} height={iconSize} />
+                                ? <img src={ICONS[icon]} alt="" style={{ width: rem(iconSize), height: rem(iconSize) }} />
                                 : <DatabaseIcon size={iconSize} />}
                             {name}
                         </li>
@@ -98,7 +101,7 @@ const ExpertiseViewComponent = () => (
                     key={`${left}-${top}`}
                     className="cloud__dot"
                     aria-hidden="true"
-                    style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, background: color }}
+                    style={{ left: `${left}%`, top: `${top}%`, width: rem(size), height: rem(size), background: color }}
                 />
             ))}
         </div>

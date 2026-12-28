@@ -61,7 +61,7 @@ const ContactViewComponent = () => {
                     <figure className="speech" lang="pt-BR">
                         <span className="speech__tail" aria-hidden="true" />
                         <blockquote>Você nunca vai entender como o mundo funciona, se não aprender as regras do jogo.</blockquote>
-                        <figcaption style={{fontSize: '13px'}}>wellington pessoa<br />março de 2020</figcaption>
+                        <figcaption style={{ fontSize: '0.8125rem' }}>wellington pessoa<br />março de 2020</figcaption>
                     </figure>
                 </div>
             </div>
