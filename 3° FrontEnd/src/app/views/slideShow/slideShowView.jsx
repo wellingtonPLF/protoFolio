@@ -6,7 +6,6 @@ import ProjectsSlide from '../projectsPage/projectsView';
 import AboutSlide from '../aboutPage/aboutView';
 import ExpertiseSlide from '../expertisePage/expertiseView';
 import ContactSlide from '../contactPage/contactView';
-import logo from '../../../assets/images/logo-wp.png';
 
 // 'horizontal' slides sideways, 'vertical' slides up and down.
 const DIRECTION = 'horizontal';
@@ -97,7 +96,8 @@ const SlideShowView = () => {
             <header className="bar bar--top">
                 <div className="bar__inner">
                     <button type="button" className="logo-btn" onClick={() => go(0)} aria-label="Wellington Pessoa, go to Home">
-                        <img src={logo} alt="" />
+                        <img src="/logos/phone.png" alt="" 
+                        style={{width: "42px", height: "23px"}} />
                     </button>
                     <nav className="nav" aria-label="Main">
                         {SLIDES.map((s, i) => (
