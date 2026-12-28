@@ -58,19 +58,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .nav__btn:hover, .nav__btn[aria-current='page'] { color: var(--accent); }
 
-/* Language switcher (EN | PT), right of the menu */
-.bar--top .nav { margin-left: auto; }
-.lang-switch {
-  display: flex; padding: 0.1875rem; gap: 0.125rem;
-  border: 1px solid var(--border-strong); border-radius: 0.5rem;
+/* Language toggle: speech-bubble icon right before the menu */
+.lang-toggle {
+  margin-left: auto; padding: 0.25rem; border: 0; border-radius: 0.5rem;
+  background: transparent; color: var(--text); cursor: pointer; line-height: 0;
 }
-.lang-switch__btn {
-  min-width: 2.5rem; padding: 0.25rem 0.5rem; border: 0; border-radius: 0.3125rem;
-  background: transparent; color: var(--text);
-  font: 700 0.875rem/1.4 var(--mono); cursor: pointer;
-}
-.lang-switch__btn:hover { color: var(--accent); }
-.lang-switch__btn[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); }
+.lang-toggle__icon { width: 2.875rem; height: 2.25rem; display: block; }
+.lang-toggle__code { font: 400 11px 'Permanent Marker', cursive; letter-spacing: 0.04em; }
+.lang-toggle__text { fill: var(--bg); }
+.lang-toggle__shadow { fill: #06ffa2; transition: fill 0.2s ease; }
+.lang-toggle:hover .lang-toggle__shadow,
+.lang-toggle:focus-visible .lang-toggle__shadow { fill: #f5d03b; }
 
 .pager-btn {
   min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid var(--border-strong); border-radius: 0.5rem;
@@ -131,6 +129,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   overflow: hidden; display: flex; flex-direction: column;
 }
 .card__img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; display: block; }
+.card__img-link { display: block; overflow: hidden; }
+.card__img-link .card__img { transition: transform 0.3s ease, filter 0.3s ease; }
+.card__img-link:hover .card__img { transform: scale(1.04); filter: brightness(1.1); }
+@media (prefers-reduced-motion: reduce) { .card__img-link .card__img { transition: none; } }
 .card__body { padding: 1.125rem; display: flex; flex-direction: column; gap: 0.5rem; flex-grow: 1; }
 .card__body h2 { margin: 0; font-size: 1.3125rem; line-height: 1.3; overflow-wrap: anywhere; }
 .card__stack { font-family: var(--mono); font-size: 0.875rem; color: var(--accent); }

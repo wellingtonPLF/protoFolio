@@ -6,7 +6,8 @@ import ProjectsSlide from '../projectsPage/projectsView';
 import AboutSlide from '../aboutPage/aboutView';
 import ExpertiseSlide from '../expertisePage/expertiseView';
 import ContactSlide from '../contactPage/contactView';
-import { LANGUAGES, useLanguage } from '../../../language';
+import LanguageToggle from '../../components/layout/LanguageToggle';
+import { useLanguage } from '../../../language';
 
 // 'horizontal' slides sideways, 'vertical' slides up and down.
 const DIRECTION = 'horizontal';
@@ -30,7 +31,7 @@ const indexOfPath = (pathname) => {
 const SlideShowView = () => {
     const { pathname } = useLocation();
     const navigate = useNavigate();
-    const { t, lang, setLang } = useLanguage();
+    const { t } = useLanguage();
     const names = t.nav.slides;
     const current = indexOfPath(pathname);
     const appRef = useRef(null);
@@ -103,6 +104,7 @@ const SlideShowView = () => {
                         <img src="/logos/phone.png" alt="" 
                         style={{ width: '2.625rem', height: '1.4375rem' }} />
                     </button>
+                    <LanguageToggle />
                     <nav className="nav" aria-label={t.nav.mainNav}>
                         {SLIDES.map((s, i) => (
                             <button
@@ -116,21 +118,6 @@ const SlideShowView = () => {
                             </button>
                         ))}
                     </nav>
-                    <div className="lang-switch" role="group" aria-label={t.shared.language}>
-                        {LANGUAGES.map((l) => (
-                            <button
-                                key={l.code}
-                                type="button"
-                                className="lang-switch__btn"
-                                lang={l.html}
-                                title={l.name}
-                                aria-pressed={lang === l.code}
-                                onClick={() => setLang(l.code)}
-                            >
-                                {l.label}
-                            </button>
-                        ))}
-                    </div>
                 </div>
             </header>
 

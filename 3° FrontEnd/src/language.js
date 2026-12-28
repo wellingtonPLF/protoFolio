@@ -25,11 +25,13 @@ const sharedEn = {
     name: 'Wellington Pessoa',
     pageTitle: 'Wellington Pessoa, developer',
     language: 'Language',
+    switchLanguage: 'Switch language to',
 };
 const sharedPt = {
     name: 'Wellington Pessoa',
     pageTitle: 'Wellington Pessoa, desenvolvedor',
     language: 'Idioma',
+    switchLanguage: 'Mudar idioma para',
 };
 
 export const translations = {

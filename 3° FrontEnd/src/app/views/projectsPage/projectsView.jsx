@@ -8,7 +8,15 @@ const ProjectCard = ({ project, tx }) => {
 
     return (
     <article className="card">
-        <img className="card__img" src={project.img} alt={info.alt ?? ''} loading="lazy" />
+        {project.liveUrl ? (
+            // Same destination as the "Live demo" link; kept out of the tab order
+            // so keyboard and screen reader users don't meet the link twice.
+            <a className="card__img-link" href={project.liveUrl} target="_blank" rel="noreferrer" tabIndex={-1}>
+                <img className="card__img" src={project.img} alt={info.alt ?? ''} loading="lazy" />
+            </a>
+        ) : (
+            <img className="card__img" src={project.img} alt={info.alt ?? ''} loading="lazy" />
+        )}
         <div className="card__body">
             <h2>{project.name}</h2>
             <span className="card__stack">{project.stack}</span>
